@@ -11,7 +11,7 @@ import { usePathname } from "next/navigation";
 export default function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const pathname = usePathname(); // 
+  const pathname = usePathname();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -23,14 +23,12 @@ export default function Navbar() {
 
   const navLinks = [
     { name: "Home", href: "/#Hero" },
-    { name: "Our Hotels", href: "/#properties" }, 
-    { name: "Our Services", href: "/#OurServices" },
+    { name: "Our Hotels", href: "/#properties" },
+    { name: "Our Services", href: "/#services" },
     { name: "About", href: "/about" },
   ];
 
-  // Fungsi khusus untuk handle scroll
   const handleScrollTo = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
-    // Jika kita di homepage dan link diawali dengan '/#'
     if (pathname === "/" && href.startsWith("/#")) {
       e.preventDefault();
       const targetId = href.replace("/#", "");
@@ -42,52 +40,55 @@ export default function Navbar() {
     }
   };
 
-  const waNumber = "6281234567890"; 
+  const waNumber = "6281234567890";
   const waMessage = "Halo Salak Hospitality, saya ingin bertanya tentang properti Anda.";
   const waLink = `https://wa.me/${waNumber}?text=${encodeURIComponent(waMessage)}`;
 
   return (
     <nav
       className={`fixed top-0 w-full z-50 transition-all duration-300 ${
-        isScrolled 
-          ? "bg-slate-900/90 backdrop-blur-lg border-b border-white/10 py-3" 
+        isScrolled
+          ? "bg-slate-900/95 backdrop-blur-lg border-b border-amber-500/20 py-3"
           : "bg-transparent py-5"
       }`}
     >
       <div className="container mx-auto px-4 flex items-center justify-between">
-        
-        <Link 
-  href="/" 
-  className="text-2xl font-serif font-bold tracking-widest flex items-baseline"
->
-  <span className="text-[#10b981]">SALAK</span> 
-  <span className="text-[#f43f5e] text-sm ml-1 font-sans font-normal tracking-normal uppercase">
-    Hospitality
-  </span>
-</Link>
+        <Link href="/" className="text-2xl font-serif font-bold tracking-widest flex items-baseline group">
+          <span className="text-amber-500 transition-colors">SALAK</span>
+          <span className="text-slate-300 text-[10px] ml-1 font-sans font-light tracking-[0.2em] uppercase group-hover:text-amber-400 transition-colors">
+            Hospitality
+          </span>
+        </Link>
+
+        {/* Desktop Links */}
         <div className="hidden md:flex items-center gap-8">
           {navLinks.map((link) => (
             <Link
               key={link.name}
               href={link.href}
               onClick={(e) => handleScrollTo(e, link.href)}
-              className="text-sm font-medium text-slate-200 hover:text-amber-400 transition-colors uppercase tracking-wider"
+              className="text-[11px] font-bold text-slate-200 hover:text-amber-500 transition-all uppercase tracking-[0.2em]"
             >
               {link.name}
             </Link>
           ))}
         </div>
 
+        {/* Desktop CTA */}
         <div className="hidden md:block">
-          <Button asChild className="bg-amber-500 hover:bg-amber-600 text-white rounded-2 px-6 font-semibold shadow-lg transition-transform active:scale-95">
+          <Button asChild className="bg-amber-500 hover:bg-amber-600 text-slate-900 rounded-full px-6 font-bold shadow-lg shadow-amber-500/20 transition-transform active:scale-95 border-none">
             <a href={waLink} target="_blank" rel="noopener noreferrer">
-              <MessageCircle className="mr-2 w-4 h-4" />
-              Book via WhatsApp
+              <MessageCircle className="mr-2 w-4 h-4 fill-current" />
+              Book Now
             </a>
           </Button>
         </div>
 
-        <button className="md:hidden text-white" onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}>
+        {/* Mobile Toggle */}
+        <button 
+          className="md:hidden text-amber-500" 
+          onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+        >
           {isMobileMenuOpen ? <X size={28} /> : <Menu size={28} />}
         </button>
       </div>
@@ -96,26 +97,28 @@ export default function Navbar() {
       <AnimatePresence>
         {isMobileMenuOpen && (
           <motion.div
+            key="mobile-navigation" // Key ini wajib ada buat fix build error
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
-            className="md:hidden bg-slate-900 border-b border-white/10 overflow-hidden"
+            transition={{ duration: 0.3, ease: "easeInOut" }}
+            className="md:hidden bg-slate-900/98 backdrop-blur-xl border-b border-amber-500/20 overflow-hidden"
           >
-            <div className="flex flex-col p-6 gap-6">
+            <div className="flex flex-col p-8 gap-6">
               {navLinks.map((link) => (
                 <Link
                   key={link.name}
                   href={link.href}
                   onClick={(e) => handleScrollTo(e, link.href)}
-                  className="text-lg font-medium text-slate-200 border-b border-white/5 pb-2"
+                  className="text-lg font-serif font-medium text-slate-200 border-b border-white/5 pb-2 hover:text-amber-500 transition-colors"
                 >
                   {link.name}
                 </Link>
               ))}
-              <Button asChild className="bg-amber-500 hover:bg-amber-600 w-full">
+              <Button asChild className="bg-amber-500 hover:bg-amber-600 text-slate-900 w-full py-6 font-bold rounded-xl">
                 <a href={waLink} target="_blank" rel="noopener noreferrer">
-                  <MessageCircle className="mr-2 w-4 h-4" />
-                  Book via WhatsApp
+                  <MessageCircle className="mr-2 w-5 h-5" />
+                  Contact via WhatsApp
                 </a>
               </Button>
             </div>
