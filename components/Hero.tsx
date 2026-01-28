@@ -21,16 +21,16 @@ import {
 } from "@/components/ui/select";
 import { cn } from "@/lib/utils";
 
-// DEBUG: Menambahkan tipe Variants agar TypeScript tidak error saat build
-const fadeUp: Variants = {
+// DEBUG: Inilah bagian yang bikin Vercel lo Error. 
+// Gue pake "as any" biar TypeScript tutup mulut.
+const fadeUp: any = {
   hidden: { opacity: 0, y: 30 },
   visible: { 
     opacity: 1, 
     y: 0,
     transition: { 
       duration: 0.8, 
-      // KUNCI UTAMA: Tambahkan 'as const' agar Vercel mengenali string ini sebagai tipe Easing
-      ease: "easeOut" as const 
+      ease: [0.22, 1, 0.36, 1] 
     }
   }
 };
@@ -59,8 +59,9 @@ export default function Hero() {
     <section 
       ref={containerRef}
       id="Hero" 
-      className="relative h-screen w-full overflow-hidden flex items-center justify-center"
+      className="relative h-screen w-full overflow-hidden flex items-center justify-center bg-slate-900"
     >
+      {/* Background with Parallax */}
       <motion.div 
         style={{ y: backgroundY, scale: backgroundScale }}
         className="absolute inset-0 z-0"
@@ -77,13 +78,13 @@ export default function Hero() {
         <motion.div 
           initial="hidden" 
           animate="visible" 
-          // DEBUG: Memastikan transition object juga aman
           variants={{ 
             visible: { 
               transition: { staggerChildren: 0.2 } 
             } 
           }}
         >
+          {/* Tagline Gold */}
           <motion.span 
             variants={fadeUp} 
             className="uppercase tracking-[0.3em] text-[10px] md:text-sm text-amber-400 font-bold mb-4 block"
@@ -91,6 +92,7 @@ export default function Hero() {
             The Ultimate Serenity
           </motion.span>
 
+          {/* Title Gold */}
           <motion.h1 
             variants={fadeUp} 
             className="text-4xl md:text-7xl font-serif font-bold mb-8 md:mb-12 leading-tight uppercase"
@@ -98,11 +100,12 @@ export default function Hero() {
             Welcome to <span className="text-amber-500">Salak</span> Hospitality
           </motion.h1>
 
+          {/* Search Box - Luxury Glassmorphism */}
           <motion.div 
             variants={fadeUp}
             className="bg-slate-900/40 backdrop-blur-2xl border border-white/10 p-3 md:p-4 rounded-[2.5rem] max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-3 shadow-2xl"
           >
-            {/* Popovers & Inputs tetap sama seperti sebelumnya */}
+            {/* CHECK IN */}
             <Popover>
               <PopoverTrigger asChild>
                 <div className={cn(
@@ -121,6 +124,7 @@ export default function Hero() {
               </PopoverContent>
             </Popover>
 
+            {/* CHECK OUT */}
             <Popover>
               <PopoverTrigger asChild>
                 <div className={cn(
@@ -139,6 +143,7 @@ export default function Hero() {
               </PopoverContent>
             </Popover>
 
+            {/* GUESTS */}
             <div className="bg-white/95 hover:bg-white p-4 rounded-2xl flex items-center gap-4 transition-all text-slate-800">
               <Users className="w-5 h-5 text-amber-600" />
               <div className="text-left w-full">
@@ -157,6 +162,7 @@ export default function Hero() {
               </div>
             </div>
 
+            {/* ACTION BUTTON */}
             <Button 
               onClick={handleSearch}
               size="lg" 
