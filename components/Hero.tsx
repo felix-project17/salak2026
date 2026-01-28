@@ -21,6 +21,20 @@ import {
 } from "@/components/ui/select";
 import { cn } from "@/lib/utils";
 
+// DEBUG: Menambahkan tipe Variants agar TypeScript tidak error saat build
+const fadeUp: Variants = {
+  hidden: { opacity: 0, y: 30 },
+  visible: { 
+    opacity: 1, 
+    y: 0,
+    transition: { 
+      duration: 0.8, 
+      // KUNCI UTAMA: Tambahkan 'as const' agar Vercel mengenali string ini sebagai tipe Easing
+      ease: "easeOut" as const 
+    }
+  }
+};
+
 export default function Hero() {
   const [checkIn, setCheckIn] = useState<Date>();
   const [checkOut, setCheckOut] = useState<Date>();
@@ -39,19 +53,6 @@ export default function Hero() {
   const handleSearch = () => {
     const bookingUrl = "https://www.traveloka.com/en-id/hotel/indonesia/city/bogor-103859";
     window.open(bookingUrl, "_blank");
-  };
-
-  // FIX: Menambahkan Type Variants dan 'as const' untuk ease
-  const fadeUp: Variants = {
-    hidden: { opacity: 0, y: 30 },
-    visible: { 
-      opacity: 1, 
-      y: 0,
-      transition: { 
-        duration: 0.8, 
-        ease: "easeOut" as const // <--- KUNCI FIX ERROR VERCEL
-      }
-    }
   };
 
   return (
@@ -76,7 +77,12 @@ export default function Hero() {
         <motion.div 
           initial="hidden" 
           animate="visible" 
-          variants={{ visible: { transition: { staggerChildren: 0.2 } } }}
+          // DEBUG: Memastikan transition object juga aman
+          variants={{ 
+            visible: { 
+              transition: { staggerChildren: 0.2 } 
+            } 
+          }}
         >
           <motion.span 
             variants={fadeUp} 
@@ -96,7 +102,7 @@ export default function Hero() {
             variants={fadeUp}
             className="bg-slate-900/40 backdrop-blur-2xl border border-white/10 p-3 md:p-4 rounded-[2.5rem] max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-3 shadow-2xl"
           >
-            {/* CHECK IN */}
+            {/* Popovers & Inputs tetap sama seperti sebelumnya */}
             <Popover>
               <PopoverTrigger asChild>
                 <div className={cn(
@@ -115,7 +121,6 @@ export default function Hero() {
               </PopoverContent>
             </Popover>
 
-            {/* CHECK OUT */}
             <Popover>
               <PopoverTrigger asChild>
                 <div className={cn(
@@ -134,7 +139,6 @@ export default function Hero() {
               </PopoverContent>
             </Popover>
 
-            {/* GUESTS SELECT */}
             <div className="bg-white/95 hover:bg-white p-4 rounded-2xl flex items-center gap-4 transition-all text-slate-800">
               <Users className="w-5 h-5 text-amber-600" />
               <div className="text-left w-full">
@@ -153,7 +157,6 @@ export default function Hero() {
               </div>
             </div>
 
-            {/* SUBMIT BUTTON */}
             <Button 
               onClick={handleSearch}
               size="lg" 
